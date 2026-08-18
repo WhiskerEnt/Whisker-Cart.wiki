@@ -1,5 +1,59 @@
 # Upgrading
 
+## → v1.4.0
+
+Released 22 August 2026. Recommended for all installs.
+
+### Steps
+
+Use the built-in updater: **Admin → Settings → System Update → Check for Updates**. It takes a backup, verifies the download, replaces the files and runs the migrations for you. See [[Auto-Updater]].
+
+To upgrade by hand:
+
+1. Back up your database and your `config/` and `storage/` directories.
+2. Replace all files **except** `config/`, `storage/` and any custom files of your own.
+3. Load any admin page. Migrations run automatically when the version changes.
+
+### What's new
+
+**Money**
+
+- **Refunds from the admin panel**, full or partial, issued through Stripe or Razorpay, with a `RFN-…` reference, the gateway's own refund id, and an email to the customer. See [[Refunds]].
+- Two amount-conversion bugs fixed. Gateways rounded amounts by truncation, so some refunds came out a cent short; and currencies with no minor unit (yen, won, and others) were multiplied by 100 anyway, which would have sent a hundred times too much.
+- Marking an order **Paid**, **Shipped** or **Delivered** in the admin now records that the payment arrived. It previously wrote only the order status, so an order paid by bank transfer stayed "unpaid" to the rest of the system.
+
+**Selling**
+
+- **Ratings and reviews**, with verified-purchase badges, moderation, public replies, and a choice of who may review. See [[Reviews and Questions]].
+- **Customer questions and answers** on product pages, published only together with your answer.
+- **Shipping zones** — different rates for different countries. See [[Shipping and Delivery]].
+- **Shipping destinations** — domestic only, a chosen list, or everywhere, enforced at checkout rather than only in the dropdown.
+- **Guest order tracking** at `/track` — order number plus email, no account needed.
+- **Instant product search** in the header.
+- **Pickup point / locker delivery**.
+
+**Compliance and comms**
+
+- **Cookie consent** with per-category choices, off by default. See [[Privacy and Cookie Consent]].
+- **Email templates are now seeded on install.** They previously only appeared if the templates table happened to be missing, which never happened on a real install — so shipping and welcome emails went out with an empty body. Existing templates you have edited are not touched. See [[Email and Templates]].
+- Order confirmation emails send reliably on PHP-FPM servers.
+- The order confirmation page was rebuilt: animated status, a full receipt with product images and variants, the complete address, and contact details.
+
+**Fixes worth knowing about**
+
+- Database errors are no longer shown to shoppers. A failure previously printed the raw message, including table and constraint names, into the storefront.
+- Assets are cache-busted on file modification time rather than the release version, so an edited stylesheet reaches browsers immediately.
+- The currency switcher converts correctly again — the exchange rate host had moved, and only kept working on servers that follow redirects.
+- Full address second lines are stored and shown throughout.
+
+### Notes
+
+- Four new tables: `wk_refunds`, `wk_reviews`, `wk_questions`, `wk_shipping_zones`.
+- Nothing about your existing shipping, tax or payment configuration is changed by upgrading. Reviews, questions and zones are all inert until you use them; cookie consent is off until you turn it on.
+- **Plugin authors:** `PaymentGatewayInterface::refund()` now takes a third argument, `array $options = []`, carrying `currency`, `idempotency_key` and `reason`. All four bundled gateways are updated; a third-party gateway plugin needs the same signature.
+
+---
+
 ## v1.0.0 → v1.1.0
 
 ### Steps
@@ -43,4 +97,4 @@ ALTER TABLE wk_carts
 
 ### Future upgrades
 
-Starting with v1.1.0, updates can be applied from the admin dashboard. See [[Auto-Updater](https://claude.ai/chat/Auto-Updater)](Auto-Updater).
+Starting with v1.1.0, updates can be applied from the admin dashboard. See [[Auto-Updater]].

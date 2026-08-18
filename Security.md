@@ -7,7 +7,7 @@
 <h2>Cross-Site Scripting (XSS)</h2>
 <p>All output in views is escaped via <code>View::e()</code> which wraps <code>htmlspecialchars($value, ENT_QUOTES, 'UTF-8')</code>. JavaScript uses a matching <code>esc()</code> helper.</p>
 <h2>CSRF Protection</h2>
-<p>Per-session CSRF tokens verified on every state-changing request. 41 <code>verifyCsrf</code> calls across all controllers covering all admin actions, customer forms, contact form, and ticket submissions.</p>
+<p>Per-session CSRF tokens verified on every state-changing request. 62 <code>verifyCsrf</code> calls across all controllers covering all admin actions, customer forms, contact form, ticket submissions, reviews, questions, and refunds.</p>
 <h2>Rate Limiting</h2>
 <p>File-based rate limiter (<code>core/RateLimiter.php</code>) protects against brute force attacks:</p>
 

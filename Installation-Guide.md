@@ -60,6 +60,8 @@ Enter your database credentials. Use the **Test Connection** button to verify be
 - **Currency** — Default display currency
 - **Timezone** — For order timestamps and cron jobs
 
+**Cookie banner.** Step 3 also asks whether to show a cookie consent banner. Turn it on if you sell to the EU or UK. Choosing a European timezone switches it on for you. You can change it later under Settings → Privacy — see [[Privacy and Cookie Consent]].
+
 ### Step 4 — Admin Account
 Create your superadmin login. Password must be at least 8 characters with 1 number and 1 special character.
 

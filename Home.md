@@ -12,6 +12,11 @@ Welcome to the Whisker Cart wiki. Everything you need to install, configure, and
 | [[Configuration and Settings]] | Store settings, email, checkout, and config files |
 | [[Product Management]] | Products, variants, images, categories, and CSV import |
 | [[Payment Gateway Setup]] | Razorpay, Stripe, CCAvenue, and NOWPayments configuration |
+| [[Refunds]] | Issuing refunds, references, unresolved refunds, manual records |
+| [[Shipping and Delivery]] | Destinations, rates, zones, pickup points, carriers |
+| [[Reviews and Questions]] | Ratings, moderation, verified purchases, customer Q&A |
+| [[Email and Templates]] | SMTP setup, the shipped templates, variables, delivery problems |
+| [[Privacy and Cookie Consent]] | Cookie banner, categories, gating your own scripts |
 | [[SEO and Sitemap]] | Meta tags, Open Graph, JSON-LD schema, sitemap, robots.txt |
 | [[Shop and Browsing]] | Shop page, category filters, sorting, pagination |
 | [[Security]] | Built-in protections, headers, rate limiting, upload security |
@@ -31,4 +36,4 @@ Welcome to the Whisker Cart wiki. Everything you need to install, configure, and
  
 ---
  
-Whisker Cart v1.1.0 · Built by Lohit T
+Whisker Cart v1.4.0 · Built by Lohit T

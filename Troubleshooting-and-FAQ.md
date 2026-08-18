@@ -140,4 +140,4 @@ If your issue isn't listed here:
 
 ---
 
-Whisker Cart v1.0.0 · Built by Lohit T
+Whisker Cart v1.4.0 · Built by Lohit T
