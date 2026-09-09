@@ -10,6 +10,7 @@ Welcome to the Whisker Cart wiki. Everything you need to install, configure, and
 | [[Upgrading]] | How to upgrade between versions, migration notes |
 | [[Auto-Updater]] | Built-in update system, backups, and rollback |
 | [[Configuration and Settings]] | Store settings, email, checkout, and config files |
+| [[Cart and Checkout]] | The cart page and drawer, checkout, reordering, invoices |
 | [[Product Management]] | Products, variants, images, categories, and CSV import |
 | [[Payment Gateway Setup]] | Razorpay, Stripe, CCAvenue, and NOWPayments configuration |
 | [[Refunds]] | Issuing refunds, references, unresolved refunds, manual records |
@@ -36,4 +37,4 @@ Welcome to the Whisker Cart wiki. Everything you need to install, configure, and
  
 ---
  
-Whisker Cart v1.4.0 · Built by Lohit T
+Whisker Cart v1.4.1 · Built by Lohit T

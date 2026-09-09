@@ -49,10 +49,21 @@ Coupon attempts | 10 per session per hour
 <li>PHP execution blocked in uploads directory (<code>.htaccess</code> with RewriteRule + dedicated <code>storage/uploads/.htaccess</code>)</li>
 <li>Blocks <code>.php</code>, <code>.phtml</code>, <code>.php3-7</code>, <code>.phar</code>, <code>.shtml</code> extensions</li>
 </ul>
+<h2>Paths Blocked From the Web</h2>
+<p>The shipped <code>.htaccess</code> refuses requests for anything that is not part of a running shop:</p>
+<ul>
+<li><code>app/</code>, <code>core/</code>, <code>config/</code>, <code>views/</code>, <code>sql/</code>, <code>storage/logs/</code>, <code>storage/cache/</code></li>
+<li><code>tests/</code>, <code>vendor/</code>, <code>node_modules/</code> — present in development checkouts and in a release unpacked whole</li>
+<li><code>.git</code> and <code>.github/</code> — a repository left in place would otherwise expose its full history. The hidden-file rule does not cover these on its own, because it matches a file's own name and <code>.git/config</code> is called <code>config</code></li>
+<li>Files ending <code>.env</code>, <code>.sql</code>, <code>.sh</code>, <code>.lock</code>, <code>.log</code>, <code>.md</code>, <code>.json</code></li>
+</ul>
+<p>The installer writes the same rules when it generates an <code>.htaccess</code>, so a shop installed onto a server without one is not left less protected.</p>
+<h2>Duplicate Orders</h2>
+<p>Each checkout form carries a token, and the order records it under a unique database index. A second submission carrying the same token is answered with the order that was already placed. The index is what enforces this, so two requests arriving simultaneously cannot both create an order. See <a href="Cart-and-Checkout">Cart &amp; Checkout</a>.</p>
 <h2>Security Headers</h2>
 <p>Set via <code>.htaccess</code>:</p>
 <ul>
-<li><code>Content-Security-Policy</code> — restricts scripts/styles/frames to self + payment providers</li>
+<li><code>Content-Security-Policy</code> — restricts scripts/styles/frames to self + payment providers, plus <code>object-src none</code>, <code>base-uri self</code> and <code>frame-ancestors self</code></li>
 <li><code>Strict-Transport-Security</code> — HSTS with 1-year max-age</li>
 <li><code>X-Frame-Options: SAMEORIGIN</code></li>
 <li><code>X-Content-Type-Options: nosniff</code></li>

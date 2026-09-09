@@ -22,6 +22,41 @@ On shared hosting without FPM, emails are sent normally (slight delay but still 
 
 Exchange rates from the Frankfurter API are cached in the database for 6 hours. The API is hit ~4 times per day instead of on every page view. An in-memory cache prevents even the database lookup on repeat calls within the same request.
 
+### Compression and Caching
+
+Whisker ships two `.htaccess` files that turn these on. On Apache they work with no setup.
+
+- The root `.htaccess` compresses HTML, CSS, JavaScript, JSON, XML and SVG, and caches uploaded images for a week.
+- `assets/.htaccess` caches Whisker's own CSS, JavaScript and images for a year.
+
+Caching assets that hard is safe because every link to them carries `?v=<modification time>`. An edited file is a different URL, so browsers pick up changes on the next page load and there is no cache to clear.
+
+A storefront page measured 111 KB uncompressed and 19 KB compressed.
+
+To check it is working:
+
+```bash
+curl -s -o /dev/null -D - -H "Accept-Encoding: gzip" https://yourdomain.com/ | grep -i content-encoding
+```
+
+`content-encoding: gzip` means it is on. Use `-D -` rather than `curl -I`: a HEAD request has no body to compress, so a working server looks broken.
+
+If you are on nginx, or on Apache with `AllowOverride None`, `.htaccess` is ignored. See the Compression & Caching section of `INSTALL.md` for the equivalent configuration.
+
+### Images
+
+Uploads are resized to at most 1600px on the longest edge and given a WebP copy alongside the original. Browsers that support WebP get the smaller file; the rest get exactly what they got before. Across a typical catalogue this is roughly a third of the previous transfer size.
+
+Image dimensions are recorded at upload and written into the page, so the browser reserves the right space before the picture arrives instead of shifting the page as it loads.
+
+Only the images visible when a page opens are fetched immediately. The rest wait until they are scrolled towards.
+
+Existing images are not converted when you upgrade. Only new uploads go through this.
+
+### Fonts
+
+The web font is requested from the page head without blocking the first paint. The page draws in a fallback face and swaps when the real one arrives. The fallback stack is chosen to be close in proportion, so the swap moves text as little as possible.
+
 ## Recommended Server Configuration
 
 For stores handling 200+ orders/day:
