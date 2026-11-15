@@ -7,7 +7,7 @@
 | PHP | 8.0 or higher |
 | MySQL | 5.7+ or MariaDB 10.3+ |
 | Web Server | Apache with `mod_rewrite` |
-| PHP Extensions | PDO, pdo_mysql, mbstring, curl, openssl, json |
+| PHP Extensions | PDO, pdo_mysql, mbstring, curl, openssl, json, GD |
 | Disk Space | ~50MB (excluding product images) |
 
 ## Step 1: Upload Files
@@ -17,6 +17,14 @@ Download the latest release ZIP from the [Releases page](https://github.com/Whis
 Extract and upload all files to your web root:
 - **cPanel/Shared Hosting:** Upload to `public_html/` (or a subdomain folder)
 - **VPS/Dedicated:** Upload to `/var/www/html/` or your Apache DocumentRoot
+
+### Or install with Composer
+
+```bash
+composer create-project whiskerent/whisker-cart shop --no-dev
+```
+
+This downloads the same files into `shop/`, checks that PHP and the required extensions are present, and tells you to open `/install/`. From there the installer is identical. Inside any shop, `composer require vendor/library` makes a library available to your own code and plugins; Whisker loads `vendor/autoload.php` whenever it exists. An update never writes to `vendor/` or `composer.json`.
 
 ## Step 2: Set Permissions
 
@@ -106,6 +114,7 @@ To do a completely fresh install, also delete `config/config.php` and `config/da
 - [ ] Add your first product with images
 - [ ] Test the checkout flow
 - [ ] Set up email (Settings → SMTP configuration)
+- [ ] Check the dashboard for a warning about private files. On nginx, add the rules from the nginx section of `INSTALL.md`
 
 ---
 

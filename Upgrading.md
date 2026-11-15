@@ -1,5 +1,51 @@
 # Upgrading
 
+## → v1.4.2
+
+Released 15 November 2026. Recommended for all installs.
+
+### Steps
+
+Use the built-in updater: **Admin → Settings → System Update → Check for Updates**. It takes a backup, verifies the download, replaces the files and runs the migrations for you. See [[Auto-Updater]].
+
+To upgrade by hand:
+
+1. Back up your database and your `config/` and `storage/` directories.
+2. Replace all files **except** `config/`, `storage/` and any custom files of your own.
+3. Load any admin page. Migrations run automatically when the version changes.
+
+### What's new
+
+**The homepage slider is never empty.** It fills its places from what the shop already has: products you chose, then best-sellers, then products added in the last 60 days, then products on sale, then a pick that changes once a day. Products with a photo come first, and nothing out of stock is picked automatically. The Featured tick box is now **Show in homepage slider** and comes first on the product form. See [[Product Management]].
+
+**Shops choose what signup asks for.** A new screen, **Admin → Signup & Sign-in**, sets which fields the signup form asks for, adds fields of your own, and lets customers sign in with a username. A mistake on the form no longer wipes what was typed or uses up the signup allowance. See [[Customer Accounts]].
+
+**Registered customers can change their password.** Every account made through the signup form was told it had been created at checkout and offered a form that could never succeed.
+
+**Large photos upload.** Photos of 10 to 15 MB are made ready in the browser before they are sent, kept at up to 2400 pixels instead of 1600, turned the right way up, and shown whole instead of cropped. See [[Product Management]].
+
+**The contact button moved to a bottom corner** and was redesigned. See [[Theming and Customization]].
+
+**Gateways are asked for the exact total.** Stripe and Razorpay sent about one total in twenty a cent short, and charged currencies with no minor unit, such as yen, a hundred times over.
+
+**Money is worked out in whole cents** across the cart, checkout, tax, shipping and refunds, so a total is always the sum of the parts as printed.
+
+**Composer install.** `composer create-project whiskerent/whisker-cart` installs the same files the zip does. See [[Installation Guide]].
+
+**The dashboard warns when private files are readable from the internet**, which happens on nginx and on Apache with `AllowOverride None`. See [[Security]].
+
+**Icons are drawn, not typed**, across the storefront, the admin and the installer.
+
+### Notes
+
+- **Two migrations run.** One adds the username column and the tables for your own signup fields; the other clears rows that are no longer read. Both are quick.
+- **Your signup form stays as it was** until you change it: names required, phone optional, no username.
+- **The homepage slider starts showing products** if you had none ticked before. To show only products you choose, tick six or more.
+- **Product pictures now show whole**, with a plain border around photos that are not the shape of their frame. To fill the frame as before, choose *Fill the frame, cropping the edges* under **Settings → Appearance → Product Pictures**.
+- **Existing pictures are not reprocessed.** They look as they did; new uploads get the higher resolution and the smaller copy for product cards.
+- **If you styled the old contact bar** in your own CSS, its `.wk-social` classes are gone. The new button uses `.wk-contact`.
+- **On nginx**, if the dashboard shows the private files warning after upgrading, add the rules in the nginx section of `INSTALL.md`.
+
 ## → v1.4.1
 
 Released 10 September 2026. Recommended for all installs.

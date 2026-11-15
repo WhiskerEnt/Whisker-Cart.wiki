@@ -58,6 +58,10 @@ Coupon attempts | 10 per session per hour
 <li>Files ending <code>.env</code>, <code>.sql</code>, <code>.sh</code>, <code>.lock</code>, <code>.log</code>, <code>.md</code>, <code>.json</code></li>
 </ul>
 <p>The installer writes the same rules when it generates an <code>.htaccess</code>, so a shop installed onto a server without one is not left less protected.</p>
+<h2>Private Files Check</h2>
+<p><code>.htaccess</code> only works where the server reads it. nginx never does, and Apache ignores it under <code>AllowOverride None</code>. On such a server the rules above do not apply, and files such as the configuration sample and the database schema can be downloaded by anyone.</p>
+<p>The installer's first step and the admin dashboard ask your own server for four files it must refuse: <code>app/version.php</code>, <code>config/config.sample.php</code>, <code>sql/schema.sql</code> and <code>.htaccess</code>. If any of them comes back, a warning shows which, with the fix. The dashboard checks once a week. A server that cannot reach itself, which some hosts block, shows no warning rather than a false one.</p>
+<p>The nginx rules that do the same job as <code>.htaccess</code> are in the nginx section of <code>INSTALL.md</code>.</p>
 <h2>Duplicate Orders</h2>
 <p>Each checkout form carries a token, and the order records it under a unique database index. A second submission carrying the same token is answered with the order that was already placed. The index is what enforces this, so two requests arriving simultaneously cannot both create an order. See <a href="Cart-and-Checkout">Cart &amp; Checkout</a>.</p>
 <h2>Security Headers</h2>

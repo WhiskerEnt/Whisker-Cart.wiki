@@ -45,7 +45,7 @@ If you are on nginx, or on Apache with `AllowOverride None`, `.htaccess` is igno
 
 ### Images
 
-Uploads are resized to at most 1600px on the longest edge and given a WebP copy alongside the original. Browsers that support WebP get the smaller file; the rest get exactly what they got before. Across a typical catalogue this is roughly a third of the previous transfer size.
+Uploads are resized to at most 2400px on the longest edge and given a WebP copy alongside the original, plus an 800px WebP copy that product cards and thumbnails are offered through `srcset`. Browsers that support WebP get the smaller file; the rest get exactly what they got before.
 
 Image dimensions are recorded at upload and written into the page, so the browser reserves the right space before the picture arrives instead of shifting the page as it loads.
 

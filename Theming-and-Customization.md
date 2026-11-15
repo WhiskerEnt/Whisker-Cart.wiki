@@ -82,8 +82,23 @@ The main storefront layout is at `views/store/layouts/main.php`. This contains:
 
 The homepage is at `views/store/home.php`. It contains:
 - Hero section with store name and tagline
-- Featured products carousel
+- The homepage slider, which always has products in it. See [[Product Management]]
 - All products grid
+
+### Contact Button
+
+**Settings → Social** sets up a contact button in a bottom corner of the storefront that stays put as customers scroll. It appears once at least one channel is filled in.
+
+- **A row of buttons, always in view** shows each channel as a small tile in its own colour, naming itself on hover
+- **One "Contact us" button that opens a menu** shows a single button that opens a card with a row per channel
+
+A phone always gets the single button, so it never covers the page, and so does a shop with more than five channels. The button folds down to its icon while a shopper scrolls down the page. It hides while the cookie banner, the cart or the chat window is open, and on the right-hand side it sits above the chat button.
+
+It is frosted glass in the shop's own surface colour, so it suits every theme. To restyle it, target the `.wk-contact` classes in your own CSS.
+
+### Product Pictures
+
+Pictures are shown whole by default, with a plain border around any that are not the shape of their frame. **Settings → Appearance → Product Pictures** can switch to filling the frame instead, which crops whatever does not fit.
 
 ### Product Page
 

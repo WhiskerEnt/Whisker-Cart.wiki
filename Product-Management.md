@@ -20,17 +20,41 @@ Go to **Admin → Products → + Add Product**.
 | Stock Quantity | Inventory count. Shows "Out of Stock" when 0 |
 | Category | Assign to a category for navigation and filtering |
 | Weight | Used for shipping calculations |
-| Featured | Featured products appear in the homepage carousel |
+| Show in homepage slider | Puts the product in the homepage slider. See [Homepage slider](#homepage-slider) |
 | Active | Inactive products are hidden from the storefront |
 
 ### Product Images
 
-Drag and drop images or click the upload zone. Supported formats: JPG, PNG, WebP, GIF (max 5MB each).
+Drag and drop images or click the upload zone. Supported formats: JPG, PNG, WebP, GIF.
+
+Photos straight from a phone or camera, 10 to 15 MB, upload as they are. Your browser makes them ready before sending: the longest side is brought down to 2400 pixels and the photo is saved as WebP at a quality the eye cannot tell from the original, so a 16 MB photo arrives as about 1 MB. If a picture still cannot be accepted, the page says why and what your server's limit is.
+
+On the server, every picture is:
+
+- **Kept at up to 2400 pixels** on its longest side, so zooming in on a product shows detail
+- **Turned the right way up.** Phones save portrait photos sideways and record the turn separately; Whisker applies it
+- **Given a WebP copy**, and an 800 pixel copy for product cards and thumbnails, so pages stay light. PNG graphics such as logos become lossless WebP, which keeps every pixel
+- **Shown whole.** Product cards and the product page show the entire picture, with a plain border if it is not the shape of its frame. To crop pictures to fill the frame instead, change **Settings → Appearance → Product Pictures**
+
 
 - The **first image** uploaded becomes the primary image (shown in product cards and search results)
 - Click the **★** button on any image to make it primary
 - Click **✕** to delete an image
-- Images are stored in `storage/uploads/products/`
+- Images are stored in `storage/uploads/products/`. Deleting a picture deletes its copies too
+
+## Homepage slider
+
+The slider at the top of the homepage always has products in it. It takes up to six, in this order:
+
+1. Products you chose, by ticking **Show in homepage slider** on the product form
+2. Best-sellers, from paid orders
+3. Products added in the last 60 days
+4. Products on sale
+5. A pick from the rest of the shop that changes once a day
+
+Products with a photo come first at every step, and the automatic steps never pick a product that is out of stock. Tick six or more products yourself and only your choices appear.
+
+The product list and **Settings → Appearance** say where the slider's products are coming from. When you are signed in to the admin, the storefront shows the same in a note only you can see.
 
 ## Categories
 
